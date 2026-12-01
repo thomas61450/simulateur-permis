@@ -444,14 +444,14 @@ function getEtapes(type,fin){
     {d:add(fin,15),t:'Vers J+15 \u2014 Réception du permis',x:'Ta nouvelle carte de permis est envoyée par courrier suivi, environ 15 à 20 jours après validation du dossier.',tags:[]}
   ];
   if(type==='2'){
-    var rdv=add(fin,-60), rdvTard=rdv<today;
+    var rdv=add(fin,-110), rdvTard=rdv<today;
     return[
     {d:today,t:'Le lancement \u2014 N\'attends surtout pas',x:'C\'est la clé de ta réussite : plus tu anticipes tes RDV, moins tu prends de risques de te retrouver bloqué avec la préfecture.<br><br>Créer ton compte ANTS et faire la demande "Fin de suspension", puis la mettre en attente. Ça ne coûte rien et tout est prêt pour la suite.',tags:[{l:'À faire maintenant',c:'red'}]},
-    {d:rdvTard?today:rdv,t:(rdvTard?'Dès aujourd\'hui — Prise des RDV (tu es déjà en retard)':'Au plus tard J−60 — Prise des RDV'),x:'Prendre RDV pour les tests psychotechniques (centre agréé) ET chez un médecin agréé. Certaines préfectures n\'acceptent la visite qu\'à partir de 2 mois avant la fin : vérifie sur le site de ta préfecture.',tags:[{l:'Les places partent vite',c:'orange'}]},
-    {d:add(fin,-35),t:'Jour J−35 — Tests psychotechniques',x:'Passage des tests psychotechniques au centre agréé. Apporte : pièce d\'identité, 2 enveloppes vierges (22x11 cm) et 2 timbres.',tags:[{l:'Valables 6 mois',c:'amber'}]},
-    {d:add(fin,-30),t:'Jour J−30 — Expertise médicale',x:'Visite chez le médecin agréé. Apporte les résultats de tes tests psychotechniques. Récupère l\'avis médical favorable.',tags:[{l:'Résultats tests requis',c:'orange'}]},
-    {d:add(fin,-29),t:'Jour J−29 — Finalisation ANTS',x:'Reprendre la demande en attente sur ANTS. Envoyer l\'avis médical, les résultats des tests psychotechniques et les documents relatifs à la suspension.',tags:[{l:'Action en ligne',c:'blue'}]},
-    {d:fin,t:'Jour J — Fin de suspension',x:'Ton ADCS est disponible dans ton espace ANTS. Télécharge-la et conserve-la dans le véhicule.',tags:[{l:'ADCS disponible',c:'green'}]},
+    {d:rdvTard?today:rdv,t:(rdvTard?'Dès aujourd\'hui — Prise des RDV (tu es déjà en retard)':'Au plus tard J−110 — Prise des RDV'),x:'Prendre RDV pour les tests psychotechniques (centre agréé) ET chez un médecin agréé. Certaines préfectures n\'acceptent la visite qu\'à partir de 2 mois avant la fin : vérifie sur le site de ta préfecture.',tags:[{l:'Les places partent vite',c:'orange'}]},
+    {d:add(fin,-98),t:'Jour J−98 — Tests psychotechniques',x:'Passage des tests psychotechniques au centre agréé.<br><br>Les résultats officiels arrivent par courrier, compte jusqu\'à 3 semaines. Si c\'est défavorable, tu as encore le temps de les repasser :<br>• 2e passage au plus tard le '+fmt(add(fin,-70))+'<br>• 3e passage au plus tard le '+fmt(add(fin,-42)),tags:[{l:'Valables 6 mois',c:'amber'}]},
+    {d:add(fin,-21),t:'Jour J−21 — Expertise médicale',x:'Visite chez le médecin agréé. Apporte les résultats de tes tests psychotechniques. Récupère l\'avis médical favorable.<br><br>Anticipe ta visite 2 semaines avant l\'envoi du dossier : si ça ne va pas, tu as le temps de faire une 2e visite.',tags:[{l:'Résultats tests requis',c:'orange'}]},
+    {d:add(fin,-7),t:'Jour J−7 — Envoi du dossier ANTS',x:'Reprendre la demande en attente sur ANTS. Envoyer l\'avis médical, les résultats des tests psychotechniques et les documents relatifs à la suspension.',tags:[{l:'Action en ligne',c:'blue'}]},
+    {d:fin,t:'Jour J — Fin de suspension',x:'Ton dossier est étudié par la préfecture. Regarde sur le site ANTS : dès que ton dossier passe en « validé », tu peux télécharger ton ADCS en attendant ton titre physique. Indispensable pour conduire sans.',tags:[{l:'ADCS disponible',c:'green'}]},
     {d:add(fin,20),t:'Vers J+20 — Réception du permis',x:'Ta nouvelle carte de permis est envoyée par courrier suivi, environ 15 à 20 jours après validation du dossier.',tags:[]}
   ];}
   if(type==='3')return[
